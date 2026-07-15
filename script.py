@@ -9,7 +9,7 @@ def download(target):
         "yt-dlp",
 
         "--live-from-start",
-        "--wait-for-video", "30",
+        "--wait-for-video", "300",
 
         "--retries", "infinite",
         "--fragment-retries", "infinite",

@@ -1,8 +1,12 @@
 # YouTube Downloader
 
-Minimal Python script using the `yt-dlp` library for downloading YouTube videos with the highest video + audio quality, all in a single MKV file!
+Minimal Python script using the **yt-dlp** library for downloading YouTube videos, playlists, shorts and livestreams with the highest video + audio quality possible, including chapters, metadata (title, channel/uploader, upload date, description, original URL, ...), subtitles and thumbnails, all in a single MKV file!
 
----
+This code was written to avoid user verification via cookies. The script has no limit for amount of downloads and continues to download after a short connection outage.
+
+To display MKV details i personally use **mediainfo**.
+
+<br><br>
 
 ## Dependencies
 
@@ -12,11 +16,11 @@ Minimal Python script using the `yt-dlp` library for downloading YouTube videos 
 
 <br>
 
-**Install `yt-dlp` via pipx:**
+**Install yt-dlp via pipx:**
 
 `pipx install yt-dlp && yt-dlp --version && pipx ensurepath`
 
----
+<br><br>
 
 ## Usage
 
@@ -28,14 +32,12 @@ Minimal Python script using the `yt-dlp` library for downloading YouTube videos 
 
 **Download multiple videos or playlists:**
 
-`py script.py <URL1> <URL2> <URL...>`
-or
 `py script.py <file>`
 
 Format of `<file>`: one video URL per line.
 
 <br>
 
-**If file download fails, try reinstalling yt-dlp library:**
+**If download doesn't start, try reinstalling yt-dlp library:**
 
 `pipx uninstall yt-dlp && pipx install yt-dlp && pipx ensurepath`
