@@ -8,11 +8,19 @@ def download(target):
     cmd = [
         "yt-dlp",
 
+        "--live-from-start",
+        "--wait-for-video", "30",
+
+        "--retries", "infinite",
+        "--fragment-retries", "infinite",
+
         "--yes-playlist",
+
         "-f", "bestvideo+bestaudio/best",
         "--merge-output-format", "mkv",
 
         "--add-metadata",
+        "--convert-thumbnails", "jpg",
         "--embed-thumbnail",
         "--embed-chapters",
 
@@ -20,13 +28,17 @@ def download(target):
         "-P", str(DOWNLOAD_DIR),
 
         # IMPORTANT: no slashes → no directories created
-        "-o", "%(playlist_index|)03d%(playlist_index& - |)s%(title)s.%(ext)s",
+        "-o", "%(playlist_index|)03d%(playlist_index& - |)s%(title).120B.%(ext)s",
 
         target
     ]
 
-    subprocess.run(cmd, check=True)
+    result = subprocess.run(cmd)
 
+    if result.returncode == 0:
+        print("Download completed successfully.")
+    else:
+        print(f"Download completed with warnings/errors (exit code {result.returncode})")
 
 def main():
     if len(sys.argv) != 2:
