@@ -31,7 +31,7 @@ python3 script.py <file>
 
 ## Known issues
 
-Anti-bot measures and yt-dlp workarounds is never-ending struggle, if the script gets flagged as bot, reinstall the [**yt-dlp**](https://github.com/yt-dlp/yt-dlp) library:
+Anti-bot measures and [**yt-dlp**](https://github.com/yt-dlp/yt-dlp) workarounds is never-ending struggle, if the script gets flagged as bot, reinstall the [**yt-dlp**](https://github.com/yt-dlp/yt-dlp) library:
 
 ```bash
 pipx uninstall yt-dlp
